@@ -28,6 +28,16 @@ brew install go-task luacheck stylua
 | `task run fmt-check` | Check formatting without modifying files |
 | `task run lint` | Lint Lua files with luacheck |
 | `task run smoke` | Headless Neovim startup smoke test |
+| `task test` | Meeting summary formatter regression tests (no plugins) |
+
+## Meeting summaries
+
+Select a pasted Teams/Copilot summary in a Markdown buffer and run
+`:FileMeetingAiSummary` to file it under the nearest `meetings/` directory.
+Meeting notes and follow-up tasks use four spaces per bullet nesting level,
+as required by Zensical, whether the input uses two or four spaces.
+Follow-up tasks are grouped by the top-level task's owner; nested children
+stay with their parent and retain any owner text of their own.
 
 ## Plugin lockfile
 

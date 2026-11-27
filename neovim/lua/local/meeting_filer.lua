@@ -55,20 +55,24 @@ local function dedent(lines)
     return out
 end
 
+local function bullet_depth(levels, line)
+    local ind = indent_of(line)
+    while #levels > 0 and levels[#levels] > ind do
+        table.remove(levels)
+    end
+    if #levels == 0 or levels[#levels] < ind then
+        levels[#levels + 1] = ind
+    end
+    return #levels - 1
+end
+
 -- Items are { depth, text }. Hard-wrapped continuation lines are folded into
 -- the preceding item; each distinct indent counts as one nesting level.
 local function parse_bullets(lines)
     local items, levels = {}, {}
     for _, l in ipairs(dedent(lines)) do
         if l:match('^%s*[-*+]%s+') then
-            local ind = indent_of(l)
-            while #levels > 0 and levels[#levels] > ind do
-                table.remove(levels)
-            end
-            if #levels == 0 or levels[#levels] < ind then
-                levels[#levels + 1] = ind
-            end
-            items[#items + 1] = { depth = #levels - 1, text = trim(strip_bullet_marker(trim(l))) }
+            items[#items + 1] = { depth = bullet_depth(levels, l), text = trim(strip_bullet_marker(trim(l))) }
         elseif l:match('%S') then
             if #items > 0 then
                 items[#items].text = items[#items].text .. ' ' .. trim(l)
@@ -86,7 +90,7 @@ local function render_notes(items)
         if it.depth == 0 and #out > 0 then
             out[#out + 1] = ''
         end
-        out[#out + 1] = string.rep('  ', it.depth) .. '- ' .. it.text
+        out[#out + 1] = string.rep('    ', it.depth) .. '- ' .. it.text
     end
     return out
 end
@@ -95,6 +99,7 @@ end
 -- pre-grouped `Owner:` lines.
 local function render_tasks(lines)
     local groups, order, items, current = {}, {}, {}, nil
+    local levels = {}
     local after_blank = true
 
     for _, l in ipairs(dedent(lines)) do
@@ -105,32 +110,41 @@ local function render_tasks(lines)
             after_blank = true
         elseif header and trim(header) ~= '' then
             current = trim(header)
+            levels = {}
             after_blank = false
         elseif is_bullet then
-            items[#items + 1] = { owner = current, text = trim(strip_bullet_marker(t)) }
+            items[#items + 1] =
+                { owner = current, depth = bullet_depth(levels, l), text = trim(strip_bullet_marker(t)) }
             after_blank = false
         elseif #items > 0 and not after_blank and not t:match('^%*%*') then
             -- hard-wrapped continuation of the previous item
             items[#items].text = items[#items].text .. ' ' .. t
         else
             -- Teams emits unbulleted, blank-line-separated paragraphs
-            items[#items + 1] = { owner = current, text = t }
+            levels = {}
+            items[#items + 1] = { owner = current, depth = 0, text = t }
             after_blank = false
         end
     end
 
+    local parent_owner
     for _, it in ipairs(items) do
         local text, owner = it.text, it.owner
-        local body, who = text:match('^(.-)%s*%(([^()]+)%)%s*$')
-        if body then
-            text, owner = body, trim(who)
+        if it.depth == 0 then
+            local body, who = text:match('^(.-)%s*%(([^()]+)%)%s*$')
+            if body then
+                text, owner = body, trim(who)
+            end
+            owner = owner or 'Unassigned'
+            parent_owner = owner
+        else
+            owner = parent_owner
         end
-        owner = owner or 'Unassigned'
         if not groups[owner] then
             groups[owner] = {}
             order[#order + 1] = owner
         end
-        table.insert(groups[owner], text)
+        table.insert(groups[owner], { depth = it.depth, text = text })
     end
 
     local out = {}
@@ -139,9 +153,11 @@ local function render_tasks(lines)
             out[#out + 1] = ''
         end
         out[#out + 1] = '### ' .. owner
-        for _, text in ipairs(groups[owner]) do
-            out[#out + 1] = ''
-            out[#out + 1] = '- ' .. text
+        for _, it in ipairs(groups[owner]) do
+            if it.depth == 0 then
+                out[#out + 1] = ''
+            end
+            out[#out + 1] = string.rep('    ', it.depth) .. '- ' .. it.text
         end
     end
     return out

@@ -16,3 +16,7 @@ tasks:
   smoke:
     desc: Headless Neovim startup smoke test
     cmd: nvim --headless -c 'lua vim.print("startup ok")' -c 'qa!' 2>&1
+
+  test:
+    desc: Run meeting summary formatter regressions without plugins
+    cmd: nvim --headless -u NONE -l tests/meeting_filer.lua
