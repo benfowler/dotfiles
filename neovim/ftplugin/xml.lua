@@ -6,8 +6,8 @@ vim.schedule(function()
 end)
 
 -- p/P: paste then re-indent the pasted region using indentexpr (TS-aware for XML)
-vim.keymap.set('n', 'p', 'p`[v`]=', { buffer = true, desc = 'Paste and re-indent' })
-vim.keymap.set('n', 'P', 'P`[v`]=', { buffer = true, desc = 'Paste above and re-indent' })
+vim.keymap.set('n', 'p', 'p`[v`]=', { buf = true, desc = 'Paste and re-indent' })
+vim.keymap.set('n', 'P', 'P`[v`]=', { buf = true, desc = 'Paste above and re-indent' })
 
 -- Bracketed paste (terminal paste): re-indent after vim.paste() delivers the text.
 local orig_paste = vim.paste

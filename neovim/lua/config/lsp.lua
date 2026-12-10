@@ -172,7 +172,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
             'n',
             maps.lsp.format_doc,
             _format_buffer,
-            { desc = 'LSP: Format current buffer', buffer = args.buf }
+            { desc = 'LSP: Format current buffer', buf = args.buf }
         )
 
         -- Enable LSP-powered _range_ formatting if available
@@ -184,11 +184,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
             'x',
             maps.lsp.format_range,
             _format_range,
-            { desc = 'LSP: Format visual selection', buffer = args.buf }
+            { desc = 'LSP: Format visual selection', buf = args.buf }
         )
 
         -- Configure rounded borders
-        local opts = { buffer = args.buf, silent = true }
+        local opts = { buf = args.buf, silent = true }
 
         -- Setup hover with border
         vim.keymap.set('n', maps.lsp.hover, function()

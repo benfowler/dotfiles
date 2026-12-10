@@ -16,7 +16,7 @@ vim.api.nvim_create_autocmd({ 'FocusGained', 'TermClose', 'TermLeave' }, {
 vim.api.nvim_create_autocmd('BufWritePre', {
     group = augroup('auto_create_dir'),
     callback = function(event)
-        local file = vim.loop.fs_realpath(event.match) or event.match
+        local file = vim.uv.fs_realpath(event.match) or event.match
 
         vim.fn.mkdir(vim.fn.fnamemodify(file, ':p:h'), 'p')
         local backup = vim.fn.fnamemodify(file, ':p:~:h')
@@ -54,7 +54,7 @@ vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
 vim.api.nvim_create_autocmd('TextYankPost', {
     group = augroup('yank_highlight'),
     callback = function()
-        vim.highlight.on_yank({ timeout = 700 })
+        vim.hl.hl_op({ timeout = 700 })
     end,
 })
 

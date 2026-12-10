@@ -10,7 +10,7 @@ vim.bo.tabstop = 4
 vim.opt.pumheight = 7
 
 vim.opt.colorcolumn = '81'
-vim.opt.conceallevel = 2
+vim.opt.conceallevel = 3
 vim.opt.textwidth = 80
 
 -- Spelling corrections from dict in omnicomplete by default
@@ -60,5 +60,5 @@ vim.schedule(function()
                 vim.notify(err, vim.log.levels.ERROR)
             end
         end
-    end, { buffer = bufnr, desc = 'Opens filepath or URI under cursor with the system handler' })
+    end, { buf = bufnr, desc = 'Opens filepath or URI under cursor with the system handler' })
 end)
