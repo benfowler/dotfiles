@@ -13,6 +13,12 @@ vim.opt.colorcolumn = '81'
 vim.opt.conceallevel = 3
 vim.opt.textwidth = 80
 
+-- Soft wrap with list-aware continuation indent
+vim.opt_local.wrap = true
+vim.opt_local.linebreak = true
+vim.opt_local.breakindentopt = 'list:-1'
+vim.opt_local.showbreak = 'NONE'
+
 -- Spelling corrections from dict in omnicomplete by default
 vim.opt.complete:append('k')
 vim.opt.dictionary:append('/usr/share/dict/words')
