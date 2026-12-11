@@ -26,18 +26,6 @@ return {
         end,
     },
 
-    -- better quickfix buffer
-    {
-        'kevinhwang91/nvim-bqf',
-        ft = 'qf',
-        ---@type BqfConfig
-        opts = {
-            preview = {
-                winblend = 0,
-            },
-        },
-    },
-
     -- Auto-detect indentation from file content (tabs vs spaces, indent size)
     {
         'tpope/vim-sleuth',
