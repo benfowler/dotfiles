@@ -172,7 +172,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
         local _format_buffer = function()
             vim.lsp.buf.format({ bufnr = args.buf, async = true })
-            vim.notify('Formatted current buffer', vim.log.levels.INFO, { title = 'LSP' })
         end
         vim.keymap.set(
             'n',
@@ -184,7 +183,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
         -- Enable LSP-powered _range_ formatting if available
         local _format_range = function()
             vim.lsp.buf.format({ bufnr = args.buf, async = true })
-            vim.notify('Formatted visual selection', vim.log.levels.INFO, { title = 'LSP' })
         end
         vim.keymap.set(
             'x',
