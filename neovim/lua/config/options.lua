@@ -45,7 +45,6 @@ vim.opt.backup = false
 vim.opt.wb = false
 
 -- Indentation
-vim.opt.autoindent = true
 vim.opt.smartindent = true
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true                          -- soft tabs always!
@@ -68,9 +67,6 @@ vim.opt.completeopt = "menu"                      -- Onmicomplete to not create 
 vim.opt.pumheight = 12                            -- Pmenu max height
 vim.opt.pumwidth = 30                             -- Pmenu _minimum_ width
 vim.opt.pumblend = 5                              -- Pmenu pseudotransparency
-
-vim.opt.wildmode = "full"
-vim.opt.wildmenu = true                           -- enable ctrl-n and ctrl-p to scroll thru matches
 
 vim.opt.wildignore = {
   "*.o,*.obj,*~",                                 -- stuff to ignore when tab completing
