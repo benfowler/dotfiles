@@ -27,7 +27,7 @@ require('config.lazy')({
     },
 })
 
-require('config.lsp')
+require('config.lsp')        -- must be applied later
 
 require('local.qf')
 require('local.highlights') -- apply highlights as late as possible
