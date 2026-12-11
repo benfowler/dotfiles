@@ -3,28 +3,6 @@ local util = require('util')
 
 local lsp_icons = util.diagnostic_icons.outline
 
--- Extend Emmet defaults to support XML as well.
-vim.lsp.config('emmet_language_server', {
-    cmd = { 'emmet-language-server', '--stdio' },
-    filetypes = {
-        'astro',
-        'css',
-        'eruby',
-        'html',
-        'htmlangular',
-        'htmldjango',
-        'javascriptreact',
-        'less',
-        'sass',
-        'scss',
-        'svelte',
-        'typescriptreact',
-        'vue',
-        'xml',
-    },
-    root_markers = { '.git' },
-})
-
 -- Global defaults
 vim.lsp.config('*', {
     capabilities = {
@@ -43,6 +21,28 @@ vim.lsp.config('*', {
                 multilineTokenSupport = true,
             },
         },
+    },
+    root_markers = { '.git' },
+})
+
+-- Extend Emmet defaults to support XML as well.
+vim.lsp.config('emmet_language_server', {
+    cmd = { 'emmet-language-server', '--stdio' },
+    filetypes = {
+        'astro',
+        'css',
+        'eruby',
+        'html',
+        'htmlangular',
+        'htmldjango',
+        'javascriptreact',
+        'less',
+        'sass',
+        'scss',
+        'svelte',
+        'typescriptreact',
+        'vue',
+        'xml',
     },
     root_markers = { '.git' },
 })
