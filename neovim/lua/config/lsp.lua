@@ -25,6 +25,28 @@ vim.lsp.config('emmet_language_server', {
     root_markers = { '.git' },
 })
 
+-- Global defaults
+vim.lsp.config('*', {
+    capabilities = {
+        textDocument = {
+            completion = {
+                completionList = {
+                    -- Blink 1.10.2 does not merge item defaults using applyKind.
+                    applyKindSupport = false,
+                },
+            },
+            foldingRange = {
+                dynamicRegistration = false,
+                lineFoldingOnly = true,
+            },
+            semanticTokens = {
+                multilineTokenSupport = true,
+            },
+        },
+    },
+    root_markers = { '.git' },
+})
+
 -- Enabled language servers
 vim.lsp.enable('basedpyright')
 vim.lsp.enable('bashls')
@@ -40,22 +62,6 @@ vim.lsp.enable('marksman')
 vim.lsp.enable('texlab')
 vim.lsp.enable('vtsls')
 vim.lsp.enable('yamlls')
-
--- Global defaults
-vim.lsp.config('*', {
-    capabilities = {
-        textDocument = {
-            foldingRange = {
-                dynamicRegistration = false,
-                lineFoldingOnly = true,
-            },
-            semanticTokens = {
-                multilineTokenSupport = true,
-            },
-        },
-    },
-    root_markers = { '.git' },
-})
 
 -- Remove or override BUFFER-LOCAL defaults
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -199,11 +205,5 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.keymap.set('i', maps.lsp.signature_help, function()
             vim.lsp.buf.signature_help({ border = 'rounded' })
         end, vim.tbl_extend('force', opts, { desc = 'LSP Signature Help' }))
-
-        -- LSP client capabilities
-        local capabilities = vim.lsp.protocol.make_client_capabilities()
-
-        -- ... extend to handle autocomplete (saghen/blink.cmp)
-        vim.tbl_deep_extend('force', capabilities, require('blink.cmp').get_lsp_capabilities({}, false))
     end,
 })

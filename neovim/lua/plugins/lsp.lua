@@ -9,10 +9,19 @@ return {
     -- Use blink.cmp for fuzzy autocomplete in LSP
     {
         'saghen/blink.cmp',
+        lazy = false,
         version = 'v1.10.2', -- pin this to a release to keep running; use pre-built fuzzy finder binary
         dependencies = { 'fang2hou/blink-copilot' },
         ---@type blink.cmp.Config
         opts = {
+            keymap = {
+                preset = 'super-tab',
+                ['<CR>'] = { 'accept', 'fallback' },
+                ['<C-y>'] = { 'select_and_accept', 'fallback' },
+                ['<C-k>'] = false,
+            },
+
+            signature = { enabled = true },
 
             -- Menu formatting and colorisation
             appearance = {
@@ -22,6 +31,14 @@ return {
             -- General completion options
             completion = {
                 accept = { auto_brackets = { enabled = true } },
+
+                list = {
+                    selection = {
+                        preselect = function()
+                            return not require('blink.cmp').snippet_active({ direction = 1 })
+                        end,
+                    },
+                },
 
                 documentation = {
                     auto_show = true,
@@ -36,7 +53,6 @@ return {
                 },
 
                 menu = {
-                    auto_show = false,
                     draw = {
                         columns = { { 'label', 'label_description', gap = 1 }, { 'kind_icon', 'kind', gap = 1 } },
                     },
@@ -59,7 +75,6 @@ return {
                     copilot = {
                         name = 'copilot',
                         module = 'blink-copilot',
-                        score_offset = 100, -- Forces Copilot to the top for instant ghost text
                         async = true,
                         opts = {
                             max_completions = 3,

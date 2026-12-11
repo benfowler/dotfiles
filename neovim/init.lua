@@ -12,7 +12,6 @@ require('local.statusline')
 require('config.options')
 require('config.autocmds')
 require('config.keymaps')
-require('config.lsp')
 
 -- vim.g.profile_loaders = true
 require('config.lazy')({
@@ -27,6 +26,8 @@ require('config.lazy')({
         },
     },
 })
+
+require('config.lsp')
 
 require('local.qf')
 require('local.highlights') -- apply highlights as late as possible
