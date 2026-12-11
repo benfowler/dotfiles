@@ -1,6 +1,13 @@
 -- Prevent vim-sleuth from overriding indentation settings for Markdown.
 vim.b.sleuth_automatic = 0
 
+vim.b.blink_auto_show = false
+local undo_completion = 'unlet! b:blink_auto_show'
+if vim.b.undo_ftplugin and vim.b.undo_ftplugin ~= '' then
+    undo_completion = vim.b.undo_ftplugin .. ' | ' .. undo_completion
+end
+vim.b.undo_ftplugin = undo_completion
+
 vim.bo.expandtab = true
 vim.bo.shiftwidth = 4
 vim.bo.softtabstop = 4

@@ -48,11 +48,16 @@ return {
                 },
 
                 ghost_text = {
-                    enabled = true,
+                    enabled = function()
+                        return vim.b.blink_auto_show ~= false
+                    end,
                     show_with_menu = false, -- only show when menu is closed
                 },
 
                 menu = {
+                    auto_show = function()
+                        return vim.b.blink_auto_show ~= false
+                    end,
                     draw = {
                         columns = { { 'label', 'label_description', gap = 1 }, { 'kind_icon', 'kind', gap = 1 } },
                     },
