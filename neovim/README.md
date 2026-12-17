@@ -11,6 +11,40 @@ files are symlinked into this repo. `lazy-lock.json` is also symlinked:
 ln -s ~/Repos/github.com/benfowler/dotfiles/neovim/lazy-lock.json ~/.config/nvim/lazy-lock.json
 ```
 
+## Java and Kotlin
+
+[IntelliJ LSP for Neovim](https://github.com/JetBrains/intellij-lsp.nvim)
+provides Java and Kotlin support and debugging through nvim-dap. The plugin
+is pre-alpha and may have rough edges. It requires Neovim 0.11 or newer,
+`curl`, an archive extractor (`unzip` or `bsdtar` on macOS), about 2 GB of
+free memory plus build-import overhead, and a JDK configured for the project.
+Maven, Gradle, Bazel and JPS projects are detected automatically.
+
+On first Neovim start after installation, the plugin downloads the server
+bundle. Before starting the server, it interactively asks for your region,
+EULA acceptance and usage statistics preference. Read the EULA before accepting
+it. License activation is separate:
+use the prompt or `:IntellijLspLicense` to start the 30-day trial or activate
+a license. The server requires an IntelliJ IDEA Ultimate subscription after
+the trial. Headless Neovim cannot show the consent prompts and will not start
+the server without explicit EULA acceptance.
+
+Open a Java or Kotlin file and run `:checkhealth intellij-lsp`. With the cursor
+in a runnable main class, use `\rr` to run or `\rd` to debug. The plugin's
+buffer-local debug mappings are:
+
+| Key | Action |
+|-----|--------|
+| `\b` | Toggle breakpoint |
+| `\dc` | Continue |
+| `\dn` / `\di` / `\do` | Step over / into / out |
+| `\dq` | Stop debugging |
+| `\dv` | Open debug panel |
+| `\dt` | Debug test at cursor |
+
+Each run or test is built first by the project's build tool. See the upstream
+README for more controls and troubleshooting.
+
 ## Development tooling
 
 This project uses [task](https://task.jdx.dev/) to manage tool versions and tasks.
